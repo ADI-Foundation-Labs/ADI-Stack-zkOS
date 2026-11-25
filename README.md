@@ -1,8 +1,8 @@
-# ZKsync OS
+# ADI Stack OS
 
-[![Logo](zksync-os-logo.png)](https://zksync.io/)
+ADI Stack OS is a new state transition function implementation that enables multiple execution environments (EVM, EraVM, Wasm, etc.) to operate within a unified ecosystem. It is implemented in Rust and compiled into a RISC-V binary, which can later be proven using the `adi-stack-airbender-system`.
 
-ZKsync OS is a state transition function implementation that enables multiple execution environments (EVM, EraVM, Wasm, etc.) to operate within a unified ecosystem. It is implemented in Rust and compiled into a RISC-V binary, which can later be proven using [ZKsync Airbender](https://github.com/matter-labs/zksync-airbender).
+ADI Stack utilizing the [MatterLabs zkOS stack](https://github.com/matter-labs/zksync-os)
 
 ## Documentation
 
@@ -67,40 +67,25 @@ Note: `cargo test --workspace` does **not** include directories excluded in root
 
 Integration tests are mainly organized in `tests/instances/` using the rig in `tests/rig/`.
 
-Examples:
-```bash
-cargo test -p transactions -- --nocapture
-cargo test -p precompiles -- --nocapture
+You can set the `CSR_READS_DUMP` env variable to dump CSR reads for proving (witnesses) and then run any test.
+It will create a CSR file with the path `CSR_READS_DUMP`.
+
+**Using the Prover CLI**
+
+The Prover CLI is part of the `adi-stack-airbender-system` repository, located in the [tools/cli](https://github.com/ADI-Foundation-Labs/ADI-Stack-Airbender-System/tree/main/tools/cli) directory.
+
+Run the following from the zksync-airbender repository:
+
+```
+mkdir zkee_output
+
+cargo run --profile cli --no-default-features -p cli prove --bin ../zksync-os/zksync_os/for_tests.bin --input-file ${CSR_READS_DUMP} --output-dir zkee_output
 ```
 
-Unit tests are organized in corresponding modules.
-
-#### Proving-enabled test execution
-
-By default, many tests execute the RISC-V simulator to validate the behavior of the RISC-V-compiled ZKsync OS binary, but they do not generate full proofs. You can run proving by enabling the `e2e_proving` feature while running tests, for example:
-```bash
-cargo test --features e2e_proving -p transactions -- --nocapture
-```
-
-Alternatively, you can prove tests manually using this guide: [Proving tests with CLI](./docs/proving_tests_with_cli.md).
-
-### EVM tester
-
-The repository also contains the EVM tester setup in `tests/evm_tester`.
-
-Prepare fixtures once:
-```bash
-cd tests/evm_tester && ./download_ethereum_fixtures.sh
-```
-
-Run the tester:
-```bash
-cd tests/evm_tester && cargo run --bin evm-tester --release --features zksync_os_forward_system/no_print
-```
+This generates multiple proof files in the `zkee_output` directory. For recursion (compressing proofs into fewer files), refer to the instructions in the `adi-stack-airbender-system` repository.
 
 ## Policies
 
-- [Security policy](SECURITY.md)
 - [Contribution policy](CONTRIBUTING.md)
 
 ## License
@@ -114,11 +99,10 @@ at your option.
 
 ## Official Links
 
-- [Website](https://zksync.io/)
-- [GitHub](https://github.com/matter-labs)
-- [ZK Credo](https://github.com/zksync/credo)
-- [Twitter](https://twitter.com/zksync)
-- [Twitter for Developers](https://twitter.com/zkSyncDevs)
-- [Discord](https://join.zksync.dev/)
-- [Mirror](https://zksync.mirror.xyz/)
-- [Youtube](https://youtube.com/@zksync-io)
+- [Website](https://adi.foundation)
+- [Docs](https://docs.adi.foundation/)
+- [Github](https://github.com/ADI-Foundation-Labs/)
+- [X](https://x.com/adi_foundation)
+- [X for ADI Chain announcements](https://x.com/ADIChain_)
+- [LinkedIn](https://www.linkedin.com/company/adifoundation/)
+- [Discord](http://discord.gg/adi-foundation)
