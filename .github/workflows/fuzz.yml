@@ -7,11 +7,6 @@ on:
 
 permissions: read-all
 
-env:
-    ZKSYNC_RISC_V_RUN: true
-    CI: true
-    ZKSYNC_USE_CUDA_STUBS: true
-
 jobs:
     build-fuzz-targets:
         name: Build fuzz targets
@@ -20,9 +15,19 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v3
 
-            - uses: ./.github/actions/setup-toolchain
+            - name: Install Rust
+              uses: ./.github/actions/setup-toolchain
               with:
-                  release-token: ${{ secrets.RELEASE_TOKEN }}
+                  components: clippy, rustfmt
+                  private-deps-token: ${{ secrets.PRIVATE_DEPS_TOKEN }}
+
+            - name: Setup
+              run: |
+                  rustup set profile minimal
+                  rustup target add riscv32i-unknown-none-elf
+                  cargo install cargo-binutils
+                  rustup component add llvm-tools-preview
+                  rustup component add rust-src
 
             - name: Compile for RISC-V
               working-directory: ./zksync_os

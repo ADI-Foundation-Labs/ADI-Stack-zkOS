@@ -2,9 +2,9 @@
 name = "zksync_os"
 version = "0.1.0"
 edition = "2021"
-authors = ["The Matter Labs Team <hello@matterlabs.dev>"]
-homepage = "https://zksync.io/"
-repository = "https://github.com/matter-labs/zksync-os/"
+authors = ["ADI Foundation"]
+homepage = "https://adi.foundation/"
+repository = "https://github.com/ADI-Foundation-Labs/ADI-Stack-zkOS/"
 license = "MIT OR Apache-2.0"
 keywords = ["blockchain", "zksync", "zk", "risc-v"]
 categories = ["cryptography"]
@@ -12,9 +12,9 @@ categories = ["cryptography"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-airbender = { package = "airbender-sdk", git = "https://github.com/matter-labs/airbender-platform", branch = "di/fix/87680-fri-fix", default-features = false, features = ["allocator-custom"] }
+airbender = { package = "airbender-sdk", git = "https://github.com/ADI-Foundation-Labs/ADI-Stack-Airbender-Platform", branch = "di/fix/87680-fri-fix", default-features = false, features = ["allocator-custom"] }
 proof_running_system = { path = "../proof_running_system", default-features = false }
-crypto = { git = "https://github.com/matter-labs/airbender-platform", branch = "di/fix/87680-fri-fix", package = "airbender-crypto", default-features = false, optional = true }
+crypto = { git = "https://github.com/ADI-Foundation-Labs/ADI-Stack-Airbender-Platform", branch = "di/fix/87680-fri-fix", package = "airbender-crypto", default-features = false, optional = true }
 
 [profile.dev]
 opt-level = 0

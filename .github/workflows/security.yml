@@ -39,3 +39,5 @@ jobs:
         with:
           log-level: error
           command: check bans licenses sources
+          credentials: https://x-access-token:${{ secrets.PRIVATE_DEPS_TOKEN }}@github.com
+          use-git-cli: true

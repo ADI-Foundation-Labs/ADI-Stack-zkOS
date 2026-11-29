@@ -5,13 +5,17 @@ description: |
   compiler version.
 inputs:
   rev:
-    description: Git revision of airbender-platform to install cargo-airbender from
-    default: "440228df"
-  release-token:
+    description: Git revision of ADI-Stack-Airbender-Platform to install cargo-airbender from
+    # Head of `di/fix/87680-fri-fix`, the branch the guest depends on.
+    default: "6e52e7204d6567d70998b2b8e75f88cec6277a4b"
+  private-deps-token:
     description: |
-      Token used to fetch private matter-labs git dependencies over HTTPS.
-      Composite actions cannot read the `secrets` context, so callers must
-      pass `secrets.RELEASE_TOKEN` explicitly.
+      Token used to fetch private ADI-Foundation-Labs git dependencies over
+      HTTPS. Composite actions cannot read the `secrets` context, so callers
+      must pass `secrets.PRIVATE_DEPS_TOKEN` explicitly.
+    default: ""
+  components:
+    description: Extra rustup components to install
     default: ""
 runs:
   using: composite
@@ -19,13 +23,13 @@ runs:
     - uses: actions-rust-lang/setup-rust-toolchain@v1
       with:
         rustflags: ""
-    - if: inputs.release-token != ''
-      shell: bash
-      env:
-        RELEASE_TOKEN: ${{ inputs.release-token }}
-      run: |
-        git config --global url."https://x-access-token:${RELEASE_TOKEN}@github.com/".insteadOf "https://github.com/"
-        echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+        components: ${{ inputs.components }}
+    # Shared with the jobs that need private dependencies but not the full
+    # toolchain setup, so there is one implementation of the URL rewrite.
+    - name: Configure private repo auth
+      uses: ./.github/actions/private-git-auth
+      with:
+        token: ${{ inputs.private-deps-token }}
     - shell: bash
       env:
         # cargo-airbender pulls in era_cudart_sys, whose build script panics
@@ -34,4 +38,4 @@ runs:
       run: |
         rustup set profile minimal
         cargo install cargo-binutils --locked
-        cargo install cargo-airbender --git https://github.com/matter-labs/airbender-platform --rev ${{ inputs.rev }} --locked
+        cargo install cargo-airbender --git https://github.com/ADI-Foundation-Labs/ADI-Stack-Airbender-Platform --rev ${{ inputs.rev }} --locked

@@ -13,10 +13,6 @@ permissions:
   contents: write
   packages: read
 
-env:
-  # No CUDA toolkit on the runner; build prover deps against stubs.
-  ZKSYNC_USE_CUDA_STUBS: true
-
 # Log all shell steps
 defaults:
   run:
@@ -35,7 +31,7 @@ jobs:
 
       - uses: ./.github/actions/setup-toolchain
         with:
-          release-token: ${{ secrets.RELEASE_TOKEN }}
+          private-deps-token: ${{ secrets.PRIVATE_DEPS_TOKEN }}
 
       - name: Build binaries using reproducible script
         run: zksync_os/reproduce/reproduce.sh
